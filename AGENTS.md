@@ -22,7 +22,8 @@
   quiet, and a miss must stream its output.
 - `just check` runs `check-code` and `check-docs`; CI runs each in its own job
   and dev shell (`.#rust`, `.#docs`). A new arm joins one half, and its tool
-  goes in that half's list in [flake.nix](flake.nix), else CI lacks it.
+  goes in that half's list in [nix/dev/shell.nix](nix/dev/shell.nix), else CI
+  lacks it.
 - Be careful with the context. Omit non-necessary command outputs using `chronic` or `grep`.
   A recipe that prints on a green run wraps its command in `scripts/quiet.sh`.
 - [outdatty.yaml](outdatty.yaml) couples sources to dependents. When `just check`

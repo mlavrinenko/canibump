@@ -106,8 +106,8 @@ scopes:
   lcov:
     - "target/coverage/lcov.info"
 
-  # Shared by every rule: the recipe bodies (Justfile, scripts/), the dev shell they all
-  # run in (flake.nix/flake.lock), and this manifest, which defines what "fresh"
+  # Shared by every rule: the recipe bodies (Justfile, scripts/), the dev shells they all
+  # run in (flake.nix, flake.lock, nix/dev/**), and this manifest, which defines what "fresh"
   # even means. Every formatter, linter and cargo tool comes from that shell, so
   # a toolchain or tool-set bump must re-run every gate, machete included — and
   # all of them are outdatty `dev-docs` SOURCES, so keeping them here stops
@@ -125,6 +125,7 @@ scopes:
     - ".config/nextest.toml"
     - "flake.nix"
     - "flake.lock"
+    - "nix/dev/**"
     - ".mmz/config.yaml"
 
 on_hit: "mmz: skipped {cache:command} (inputs unchanged)"

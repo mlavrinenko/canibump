@@ -21,6 +21,7 @@ require_tracked:
   - "scripts/**"
   - "schema/**"
   - "flake.nix"
+  - "nix/dev/**"
   - "www/README.md"
   - "www/content/**"
   - "www/examples/**"
@@ -72,6 +73,7 @@ groups:
   - name: dev-docs
     source:
       - flake.nix
+      - "nix/dev/**"
       - Justfile
       - release.toml
       - "scripts/**"

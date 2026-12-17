@@ -16,8 +16,8 @@ five lines goes in `scripts/`.
 
 `just check` is two halves, `check-code` and `check-docs`, which CI runs as
 separate jobs in narrower shells, `nix develop .#rust` and `.#docs`. A tool a
-half runs goes in that shell's list in [flake.nix](flake.nix), one no CI job
-runs in `devTools`.
+half runs goes in that shell's list in [nix/dev/shell.nix](nix/dev/shell.nix),
+one no CI job runs in `devTools`.
 
 ## Worktrees
 
@@ -187,7 +187,8 @@ Skip them for one commit with `git commit --no-verify`.
 
 Tasks are [MindTape](https://github.com/mlavrinenko/mindtape) files under
 `truth/tasks/`, configured in `.mindtape/config.toml`. `just check-tasks`
-(`mt check`) is a `just check` arm, and `mt` comes from qahq in the dev shell.
+(`mt check`) is a `just check` arm, and `mt` comes from the published mindtape
+flake in the dev shell.
 A work commit carries a `Refs: <stem>` footer and the task's `wip` or `done`
 flip; the `commit-msg` hook holds both. Tasks rate themselves against the goals
 in `truth/goals.typ` and `truth/process-goals.typ`.
